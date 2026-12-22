@@ -2,15 +2,21 @@
 def run(String cmd) { if (isUnix()) { sh cmd } else { bat cmd } }
 
 pipeline {
-  // local: an agent with the device attached (iOS → macOS agent). browserstack: any agent with Node.js — the devices are
-  // BrowserStack's. Rename the labels to your Jenkins agents.
-  agent { label "${params.RUN_ON == 'browserstack' ? 'node' : (params.PLATFORM == 'ios' ? 'macos' : 'mobile')}" }
+  // Default 'built-in' = the Jenkins controller itself (a local Jenkins with the emulator / device on the same machine).
+  // Point AGENT_LABEL at another agent's label to run elsewhere (local iOS needs a macOS agent).
+  // `?:` covers the very first build, before Jenkins has read the parameters below.
+  agent { label "${params.AGENT_LABEL ?: 'built-in'}" }
 
   parameters {
     choice(name: 'PLATFORM', choices: ['android', 'ios'], description: 'Target platform')
-    choice(name: 'SUITE', choices: ['smoke', 'regression', 'e2e', 'sanity'], description: 'Suite tag')
+    choice(name: 'SUITE', choices: ['smoke', 'regression', 'e2e', 'sanity'], description: 'Suite tag (@<suite> in the features)')
     choice(name: 'ENV', choices: ['Stage'], description: 'Backend environment')
-    choice(name: 'RUN_ON', choices: ['local', 'browserstack'], description: 'Local device on the agent, or BrowserStack')
+    choice(name: 'RUN_ON', choices: ['browserstack', 'local'], description: 'BrowserStack cloud devices, or a local device on the agent')
+    string(name: 'BS_DEVICE', defaultValue: '', description: 'BrowserStack only: device name, e.g. Samsung Galaxy S24 (empty = value in the .env credential)')
+    string(name: 'BS_OS_VERSION', defaultValue: '', description: 'BrowserStack only: OS major version, e.g. 14 (empty = value in the .env credential)')
+    string(name: 'AGENT_LABEL', defaultValue: 'built-in', description: 'Jenkins node label to run on')
+    booleanParam(name: 'USE_PASSWORDS', defaultValue: false,
+                 description: "Copy the 'mobilewright-passwords' file credential to resources/data/.env.passwords (needed once features use td.password.*)")
   }
 
   environment {
@@ -21,7 +27,7 @@ pipeline {
     RUN_ON = "${params.RUN_ON}"
   }
 
-  options { timestamps(); timeout(time: 180, unit: 'MINUTES') }
+  options { timestamps(); timeout(time: 180, unit: 'MINUTES'); buildDiscarder(logRotator(numToKeepStr: '20')) }
 
   stages {
     stage('Host check') {
@@ -30,46 +36,50 @@ pipeline {
           // A local iOS device needs a macOS agent (Xcode); BrowserStack runs iOS from any agent.
           if (params.RUN_ON == 'local' && params.PLATFORM == 'ios' && !isUnix()) { error('PLATFORM=ios on a local device needs a macOS agent') }
         }
+        run 'node -v && npm -v'
       }
     }
     stage('Install') {
-      steps { dir('07-outputs/Automation-Mobilewright-Run8') { run 'npm ci' } }
+      steps { run 'npm ci' }
     }
     stage('Doctor') {
       when { expression { params.RUN_ON == 'local' } }
-      steps { dir('07-outputs/Automation-Mobilewright-Run8') { run "npx mobilewright doctor --category ${params.PLATFORM}" } }
+      steps { run "npx mobilewright doctor --category ${params.PLATFORM}" }
     }
     stage('Device readiness') {
       when { expression { params.RUN_ON == 'local' } }
       steps {
-        dir('07-outputs/Automation-Mobilewright-Run8') {
-          // Boot the agent's emulator/simulator here (see standards → Device Readiness), then:
-          run 'npx mobilewright devices'
-        }
+        // The emulator / device must already be running and visible to adb on this machine.
+        run 'npx mobilewright devices'
       }
     }
     stage('Test') {
       steps {
-        dir('07-outputs/Automation-Mobilewright-Run8') {
-          script {
-            def creds = [file(credentialsId: 'mobilewright-dotenv', variable: 'DOTENV'),
-                         file(credentialsId: 'mobilewright-passwords', variable: 'PASSWORDS')]
-            if (params.RUN_ON == 'browserstack') {
-              // Jenkins credentials: 'browserstack' (username + access key) and 'browserstack-<platform>-app-id'
-              // (secret text, the bs:// app ID). As environment variables they win over the values in .env.
-              creds << usernamePassword(credentialsId: 'browserstack', usernameVariable: 'BROWSERSTACK_USERNAME',
-                                        passwordVariable: 'BROWSERSTACK_ACCESS_KEY')
-              creds << string(credentialsId: "browserstack-${params.PLATFORM}-app-id",
-                              variable: params.PLATFORM == 'ios' ? 'BROWSERSTACK_IOS_APP_ID' : 'BROWSERSTACK_ANDROID_APP_ID')
-            }
-            withCredentials(creds) {
-              // Node copies the secret files the same way on every agent OS (no cp / copy differences).
-              run 'node -e "const fs=require(\'fs\');fs.copyFileSync(process.env.DOTENV,\'.env\');fs.copyFileSync(process.env.PASSWORDS,\'resources/data/.env.passwords\')"'
-              if (params.RUN_ON == 'browserstack') { run "npm run bs:check -- ${params.PLATFORM}" }
-              run 'npm run bddgen'
-              run "npx mobilewright test --config config/mobilewright.config.ts --project=${params.PLATFORM} --grep @${params.SUITE}"
-            }
+        script {
+          def creds = [file(credentialsId: 'mobilewright-dotenv', variable: 'DOTENV')]
+          if (params.USE_PASSWORDS) {
+            creds << file(credentialsId: 'mobilewright-passwords', variable: 'PASSWORDS')
           }
+          if (params.RUN_ON == 'browserstack') {
+            // Jenkins credentials: 'browserstack' (username + access key) and 'browserstack-<platform>-app-id'
+            // (secret text, the bs:// app ID). As environment variables they win over the values in .env.
+            creds << usernamePassword(credentialsId: 'browserstack', usernameVariable: 'BROWSERSTACK_USERNAME',
+                                      passwordVariable: 'BROWSERSTACK_ACCESS_KEY')
+            creds << string(credentialsId: "browserstack-${params.PLATFORM}-app-id",
+                            variable: params.PLATFORM == 'ios' ? 'BROWSERSTACK_IOS_APP_ID' : 'BROWSERSTACK_ANDROID_APP_ID')
+          }
+          // Optional per-build device override. Set only when filled: an empty variable would still hide the .env value.
+          def P = params.PLATFORM.toUpperCase()
+          def overrides = []
+          if (params.BS_DEVICE?.trim()) { overrides << "BROWSERSTACK_${P}_DEVICE=${params.BS_DEVICE.trim()}" }
+          if (params.BS_OS_VERSION?.trim()) { overrides << "BROWSERSTACK_${P}_OS_VERSION=${params.BS_OS_VERSION.trim()}" }
+          withEnv(overrides) { withCredentials(creds) {
+            // Node copies the secret files the same way on every agent OS (no cp / copy differences).
+            run 'node -e "const fs=require(\'fs\');fs.copyFileSync(process.env.DOTENV,\'.env\');if(process.env.PASSWORDS)fs.copyFileSync(process.env.PASSWORDS,\'resources/data/.env.passwords\')"'
+            if (params.RUN_ON == 'browserstack') { run "npm run bs:check -- ${params.PLATFORM}" }
+            run 'npm run bddgen'
+            run "npx mobilewright test --config config/mobilewright.config.ts --project=${params.PLATFORM} --grep @${params.SUITE}"
+          } }
         }
       }
     }
@@ -77,11 +87,9 @@ pipeline {
 
   post {
     always {
-      dir('07-outputs/Automation-Mobilewright-Run8') {
-        archiveArtifacts artifacts: 'mobilewright-report/**, test-results/**', allowEmptyArchive: true
-        // Never leave the secret files in the agent workspace for later jobs.
-        run 'node -e "for (const f of [\'.env\',\'resources/data/.env.passwords\']) require(\'fs\').rmSync(f,{force:true})"'
-      }
+      archiveArtifacts artifacts: 'mobilewright-report/**, test-results/**, browserstack-results/**', allowEmptyArchive: true
+      // Never leave the secret files in the agent workspace for later jobs.
+      run 'node -e "for (const f of [\'.env\',\'resources/data/.env.passwords\']) require(\'fs\').rmSync(f,{force:true})"'
     }
   }
 }
