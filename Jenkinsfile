@@ -1,5 +1,6 @@
 // One shell step for any agent OS: sh on macOS / Linux, bat (cmd.exe) on Windows.
-def run(String cmd) { if (isUnix()) { sh cmd } else { bat cmd } }
+// Not named `run`: a plugin step of that name would shadow it. Call it inside script { } blocks.
+def runCmd(String cmd) { if (isUnix()) { sh cmd } else { bat cmd } }
 
 pipeline {
   // Default 'built-in' = the Jenkins controller itself (a local Jenkins with the emulator / device on the same machine).
@@ -35,22 +36,22 @@ pipeline {
         script {
           // A local iOS device needs a macOS agent (Xcode); BrowserStack runs iOS from any agent.
           if (params.RUN_ON == 'local' && params.PLATFORM == 'ios' && !isUnix()) { error('PLATFORM=ios on a local device needs a macOS agent') }
+          runCmd 'node -v && npm -v'
         }
-        run 'node -v && npm -v'
       }
     }
     stage('Install') {
-      steps { run 'npm ci' }
+      steps { script { runCmd 'npm ci' } }
     }
     stage('Doctor') {
       when { expression { params.RUN_ON == 'local' } }
-      steps { run "npx mobilewright doctor --category ${params.PLATFORM}" }
+      steps { script { runCmd "npx mobilewright doctor --category ${params.PLATFORM}" } }
     }
     stage('Device readiness') {
       when { expression { params.RUN_ON == 'local' } }
       steps {
         // The emulator / device must already be running and visible to adb on this machine.
-        run 'npx mobilewright devices'
+        script { runCmd 'npx mobilewright devices' }
       }
     }
     stage('Test') {
@@ -75,10 +76,10 @@ pipeline {
           if (params.BS_OS_VERSION?.trim()) { overrides << "BROWSERSTACK_${P}_OS_VERSION=${params.BS_OS_VERSION.trim()}" }
           withEnv(overrides) { withCredentials(creds) {
             // Node copies the secret files the same way on every agent OS (no cp / copy differences).
-            run 'node -e "const fs=require(\'fs\');fs.copyFileSync(process.env.DOTENV,\'.env\');if(process.env.PASSWORDS)fs.copyFileSync(process.env.PASSWORDS,\'resources/data/.env.passwords\')"'
-            if (params.RUN_ON == 'browserstack') { run "npm run bs:check -- ${params.PLATFORM}" }
-            run 'npm run bddgen'
-            run "npx mobilewright test --config config/mobilewright.config.ts --project=${params.PLATFORM} --grep @${params.SUITE}"
+            runCmd 'node -e "const fs=require(\'fs\');fs.copyFileSync(process.env.DOTENV,\'.env\');if(process.env.PASSWORDS)fs.copyFileSync(process.env.PASSWORDS,\'resources/data/.env.passwords\')"'
+            if (params.RUN_ON == 'browserstack') { runCmd "npm run bs:check -- ${params.PLATFORM}" }
+            runCmd 'npm run bddgen'
+            runCmd "npx mobilewright test --config config/mobilewright.config.ts --project=${params.PLATFORM} --grep @${params.SUITE}"
           } }
         }
       }
@@ -89,7 +90,7 @@ pipeline {
     always {
       archiveArtifacts artifacts: 'mobilewright-report/**, test-results/**, browserstack-results/**', allowEmptyArchive: true
       // Never leave the secret files in the agent workspace for later jobs.
-      run 'node -e "for (const f of [\'.env\',\'resources/data/.env.passwords\']) require(\'fs\').rmSync(f,{force:true})"'
+      script { runCmd 'node -e "for (const f of [\'.env\',\'resources/data/.env.passwords\']) require(\'fs\').rmSync(f,{force:true})"' }
     }
   }
 }
