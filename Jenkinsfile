@@ -13,6 +13,7 @@ pipeline {
     choice(name: 'SUITE', choices: ['smoke', 'regression', 'e2e', 'sanity'], description: 'Suite tag (@<suite> in the features)')
     choice(name: 'ENV', choices: ['Stage'], description: 'Backend environment')
     choice(name: 'RUN_ON', choices: ['browserstack', 'local'], description: 'BrowserStack cloud devices, or a local device on the agent')
+    string(name: 'BS_APP_ID', defaultValue: '', description: "BrowserStack only: bs:// app ID for this build (empty = the 'browserstack-<platform>-app-id' credential)")
     string(name: 'BS_DEVICE', defaultValue: '', description: 'BrowserStack only: device name, e.g. Samsung Galaxy S24 (empty = value in the .env credential)')
     string(name: 'BS_OS_VERSION', defaultValue: '', description: 'BrowserStack only: OS major version, e.g. 14 (empty = value in the .env credential)')
     string(name: 'AGENT_LABEL', defaultValue: 'built-in', description: 'Jenkins node label to run on')
@@ -61,17 +62,23 @@ pipeline {
           if (params.USE_PASSWORDS) {
             creds << file(credentialsId: 'mobilewright-passwords', variable: 'PASSWORDS')
           }
+          def P = params.PLATFORM.toUpperCase()
+          def overrides = []
+          def appId = params.BS_APP_ID?.trim()
           if (params.RUN_ON == 'browserstack') {
             // Jenkins credentials: 'browserstack' (username + access key) and 'browserstack-<platform>-app-id'
             // (secret text, the bs:// app ID). As environment variables they win over the values in .env.
             creds << usernamePassword(credentialsId: 'browserstack', usernameVariable: 'BROWSERSTACK_USERNAME',
                                       passwordVariable: 'BROWSERSTACK_ACCESS_KEY')
-            creds << string(credentialsId: "browserstack-${params.PLATFORM}-app-id",
-                            variable: params.PLATFORM == 'ios' ? 'BROWSERSTACK_IOS_APP_ID' : 'BROWSERSTACK_ANDROID_APP_ID')
+            if (appId) {
+              // The BS_APP_ID parameter replaces the app-ID credential for this build.
+              if (!appId.startsWith('bs://')) { error("BS_APP_ID must start with bs:// (got: ${appId})") }
+              overrides << "BROWSERSTACK_${P}_APP_ID=${appId}"
+            } else {
+              creds << string(credentialsId: "browserstack-${params.PLATFORM}-app-id", variable: "BROWSERSTACK_${P}_APP_ID")
+            }
           }
           // Optional per-build device override. Set only when filled: an empty variable would still hide the .env value.
-          def P = params.PLATFORM.toUpperCase()
-          def overrides = []
           if (params.BS_DEVICE?.trim()) { overrides << "BROWSERSTACK_${P}_DEVICE=${params.BS_DEVICE.trim()}" }
           if (params.BS_OS_VERSION?.trim()) { overrides << "BROWSERSTACK_${P}_OS_VERSION=${params.BS_OS_VERSION.trim()}" }
           withEnv(overrides) { withCredentials(creds) {
