@@ -17,8 +17,8 @@ pipeline {
     string(name: 'BS_DEVICE', defaultValue: '', description: 'BrowserStack only: device name, e.g. Samsung Galaxy S24 (empty = value in the .env credential)')
     string(name: 'BS_OS_VERSION', defaultValue: '', description: 'BrowserStack only: OS major version, e.g. 14 (empty = value in the .env credential)')
     string(name: 'AGENT_LABEL', defaultValue: 'built-in', description: 'Jenkins node label to run on')
-    booleanParam(name: 'USE_PASSWORDS', defaultValue: false,
-                 description: "Copy the 'mobilewright-passwords' file credential to resources/data/.env.passwords (needed once features use td.password.*)")
+    booleanParam(name: 'USE_PASSWORDS', defaultValue: true,
+                 description: "Copy the 'mobilewright-passwords' file credential to resources/data/.env.passwords (needed by scenarios that use td.password.*, e.g. TC_APP_LAUNCH_001)")
   }
 
   environment {

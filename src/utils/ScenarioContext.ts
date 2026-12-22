@@ -4,6 +4,10 @@ import type { Logger } from 'winston';
 import { HTMLSubStepLogger } from './htmlSubStepLogger';
 import { AppLaunchPage } from '../pages/app-launch.page';
 import { StartPage } from '../pages/start.page';
+import { LoginPage } from '../pages/login.page';
+import { LocationAccessPage } from '../pages/location-access.page';
+import { StoreSelectionPage } from '../pages/store-selection.page';
+import { DashboardPage } from '../pages/dashboard.page';
 
 export interface ISoftAssertState {
   currentStep: string;
@@ -55,6 +59,36 @@ export class ScenarioContext implements ISoftAssertState {
   get startPage(): StartPage {
     if (!this._startPage) this._startPage = new StartPage(this.screen, this.platform, this.subStepLogger);
     return this._startPage;
+  }
+
+  private _loginPage?: LoginPage;
+
+  get loginPage(): LoginPage {
+    if (!this._loginPage) this._loginPage = new LoginPage(this.screen, this.platform, this.subStepLogger);
+    return this._loginPage;
+  }
+
+  private _locationAccessPage?: LocationAccessPage;
+
+  get locationAccessPage(): LocationAccessPage {
+    if (!this._locationAccessPage)
+      this._locationAccessPage = new LocationAccessPage(this.screen, this.platform, this.subStepLogger);
+    return this._locationAccessPage;
+  }
+
+  private _storeSelectionPage?: StoreSelectionPage;
+
+  get storeSelectionPage(): StoreSelectionPage {
+    if (!this._storeSelectionPage)
+      this._storeSelectionPage = new StoreSelectionPage(this.screen, this.platform, this.subStepLogger);
+    return this._storeSelectionPage;
+  }
+
+  private _dashboardPage?: DashboardPage;
+
+  get dashboardPage(): DashboardPage {
+    if (!this._dashboardPage) this._dashboardPage = new DashboardPage(this.screen, this.platform, this.subStepLogger);
+    return this._dashboardPage;
   }
 
   startStep(step: string): void {

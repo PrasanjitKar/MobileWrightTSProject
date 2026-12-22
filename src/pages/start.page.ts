@@ -26,6 +26,14 @@ export class StartPage extends BasePage {
     return this.screen.getByRole('button', { name: this.exactName('SIGN UP') });
   }
 
+  // ==================== Actions ====================
+
+  /** Opens the email / password login screen. `loginScreenAnchor` comes from LoginPage (the step passes it in). */
+  async chooseToLogIn(loginScreenAnchor: Locator): Promise<void> {
+    await this.tapAndExpect(this.loginButton, loginScreenAnchor, { hint: 'LOGIN' });
+    await this.logSuccess('Login screen opened');
+  }
+
   // ==================== Validations ====================
 
   /**
