@@ -1,0 +1,8 @@
+- android.widget.FrameLayout [id=android:id/content]
+  - android.widget.LinearLayout [id=com.android.permissioncontroller:id/grant_singleton]
+    - android.widget.LinearLayout [id=com.android.permissioncontroller:id/grant_dialog]
+      - android.widget.LinearLayout [id=com.android.permissioncontroller:id/content_container]
+        - android.widget.ImageView [id=com.android.permissioncontroller:id/permission_icon]
+        - android.widget.TextView "Allow semnox to send you notifications?" [id=com.android.permissioncontroller:id/permission_message]
+      - android.widget.Button "Allow" [id=com.android.permissioncontroller:id/permission_allow_button]
+      - android.widget.Button "Don’t allow" [id=com.android.permissioncontroller:id/permission_deny_button]

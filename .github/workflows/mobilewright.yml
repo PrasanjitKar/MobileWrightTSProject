@@ -1,0 +1,104 @@
+# NOTE: GitHub only reads workflows from the REPOSITORY ROOT's .github/workflows/. This copy lives inside the
+# framework folder; GitHub only runs workflows from the repository-root .github/workflows/ — move it there.
+# To activate it: move it to <repo>/.github/workflows/mobilewright.yml AND un-ignore the framework folder
+# (the repository .gitignore ignores 07-outputs/*/, so CI would otherwise check out nothing).
+name: Mobilewright Tests
+on:
+  workflow_dispatch:
+    inputs:
+      suite: { description: 'Suite tag', default: 'smoke' }
+      run_on: { description: 'Where to run', type: choice, options: [local, browserstack], default: local }
+      platform: { description: 'Platform (BrowserStack runs)', type: choice, options: [android, ios], default: android }
+jobs:
+  # Local-device Android run: the job boots its own emulator (device-readiness step below). A GitHub-hosted Linux
+  # runner has the Android SDK and KVM, so the emulator runs hardware-accelerated.
+  android:
+    if: ${{ github.event.inputs.run_on != 'browserstack' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults: { run: { working-directory: 07-outputs/Automation-Mobilewright-Run8 } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      # Secrets: MOBILEWRIGHT_DOTENV (.env), MOBILEWRIGHT_PASSWORDS (resources/data/.env.passwords),
+      # MOBILEWRIGHT_APP_URL (download URL of the .apk under test — ANDROID_APP in .env must be app/app.apk).
+      # In MOBILEWRIGHT_DOTENV leave ANDROID_DEVICE_NAME empty (an emulator-NNNN serial in ANDROID_DEVICE is ignored):
+      # the CI emulator is then picked as "any emulator".
+      - run: |
+          printf '%s\n' "$DOTENV" > .env
+          printf '%s\n' "$PASSWORDS" > resources/data/.env.passwords
+          mkdir -p app && curl -fsSL "$APP_URL" -o app/app.apk
+        env:
+          DOTENV: ${{ secrets.MOBILEWRIGHT_DOTENV }}
+          PASSWORDS: ${{ secrets.MOBILEWRIGHT_PASSWORDS }}
+          APP_URL: ${{ secrets.MOBILEWRIGHT_APP_URL }}
+      - run: npm run bddgen
+      - name: Enable KVM (hardware acceleration for the emulator)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      # Device readiness: boots an Android 14 emulator (the version of the BrowserStack pass) and waits for
+      # sys.boot_completed before the script runs; the emulator is shut down when the script ends.
+      # The suite input reaches the shell through an env var, never interpolated into the command (script injection).
+      - name: Boot an Android emulator and run the suite
+        uses: reactivecircus/android-emulator-runner@v2
+        env: { CI: 'true', PLATFORM: android, VIDEO: retain-on-failure, SUITE: '${{ github.event.inputs.suite }}' }
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          working-directory: 07-outputs/Automation-Mobilewright-Run8
+          script: |
+            adb wait-for-device
+            npx mobilewright doctor --category android
+            npx mobilewright devices
+            npx mobilewright test --config config/mobilewright.config.ts --project=android --grep "@$SUITE"
+      - if: ${{ always() }}
+        run: rm -f .env resources/data/.env.passwords
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: mobilewright-report, path: 07-outputs/Automation-Mobilewright-Run8/mobilewright-report/, retention-days: 30 }
+      # Allure results, failure screenshots, scenario logs and the email report — all inside test-results/.
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: test-results, path: 07-outputs/Automation-Mobilewright-Run8/test-results/, retention-days: 30 }
+
+  # BrowserStack: no local device or emulator — any Linux runner. Extra secrets: BROWSERSTACK_USERNAME,
+  # BROWSERSTACK_ACCESS_KEY, BROWSERSTACK_ANDROID_APP_ID, BROWSERSTACK_IOS_APP_ID (as env vars they win over .env).
+  browserstack:
+    if: ${{ github.event.inputs.run_on == 'browserstack' }}
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: 07-outputs/Automation-Mobilewright-Run8 } }
+    env:
+      CI: 'true'
+      RUN_ON: browserstack
+      PLATFORM: ${{ github.event.inputs.platform }}
+      SUITE: ${{ github.event.inputs.suite }}
+      BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+      BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+      BROWSERSTACK_ANDROID_APP_ID: ${{ secrets.BROWSERSTACK_ANDROID_APP_ID }}
+      BROWSERSTACK_IOS_APP_ID: ${{ secrets.BROWSERSTACK_IOS_APP_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: |
+          printf '%s\n' "$DOTENV" > .env
+          printf '%s\n' "$PASSWORDS" > resources/data/.env.passwords
+        env:
+          DOTENV: ${{ secrets.MOBILEWRIGHT_DOTENV }}
+          PASSWORDS: ${{ secrets.MOBILEWRIGHT_PASSWORDS }}
+      - run: npm run bs:check -- "$PLATFORM"
+      - run: npm run bddgen
+      - run: npx mobilewright test --config config/mobilewright.config.ts --project="$PLATFORM" --grep "@$SUITE"
+      - if: ${{ always() }}
+        run: rm -f .env resources/data/.env.passwords
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: browserstack-results, path: 07-outputs/Automation-Mobilewright-Run8/test-results/, retention-days: 30 }

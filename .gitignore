@@ -1,0 +1,17 @@
+node_modules/
+/.env
+/.env.*
+!/.env.example
+resources/.env.*
+!resources/.env.*.example
+resources/data/.env.passwords
+.features-gen/
+test-results/
+mobilewright-report/
+browserstack-results/
+local.log
+allure-results/
+allure-report/
+.mobilewright-cli/
+.DS_Store
+.idea/

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Execution Trace — Mobilewright Run8 (semnox)</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1f2328; --muted:#5d636b; --line:#e3e3df; --accent:#2f5d8a; --ok:#2e7d4f; --warn:#a3620a; --bad:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16181b; --card:#1f2226; --ink:#e7e9ec; --muted:#a1a7ae; --line:#33373d; --accent:#7fb0e0; --ok:#6cc596; --warn:#e3a54a; --bad:#f08a82; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:19px; margin:36px 0 12px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  h3 { font-size:16px; margin:0 0 10px; }
+  .sub { color:var(--muted); margin:0 0 16px; }
+  .meta { display:grid; grid-template-columns:max-content 1fr; gap:4px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; }
+  .meta dt { color:var(--muted); } .meta dd { margin:0; }
+  .band { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .tile .v { font-size:24px; font-weight:600; } .tile .l { color:var(--muted); font-size:13px; }
+  .stage { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .stage .who { color:var(--muted); font-size:13px; margin:-6px 0 12px; }
+  .lanes { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; }
+  .lane { border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .lane b { display:block; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+  .lane ul { margin:0; padding-left:18px; } .lane li { margin:2px 0; word-break:break-word; }
+  code { font:13px/1.4 ui-monospace,Consolas,monospace; background:rgba(127,127,127,.12); padding:1px 4px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:13px; color:var(--muted); font-weight:600; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .note { border-left:3px solid var(--warn); padding:8px 12px; background:var(--card); margin:8px 0; border-radius:0 8px 8px 0; }
+  .ok { color:var(--ok); font-weight:600; } .warn { color:var(--warn); font-weight:600; } .bad { color:var(--bad); font-weight:600; }
+  .tag { display:inline-block; font-size:12px; padding:1px 6px; border-radius:4px; border:1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+
+<!-- 1. Header -->
+<h1>Execution Trace — Mobilewright Run8</h1>
+<p class="sub">semnox (<code>com.semnox.delikosmartfun</code> v2.210.1, Flutter) · capability 12 — Generate Mobilewright Automation Scripts</p>
+<dl class="meta">
+  <dt>Capability</dt><dd>12 — Mobilewright Automation (Native &amp; Flutter), via <code>MasterQAOrchestrator/AutomationOrchestrator.md</code> → <code>MasterQAOrchestrator/MobilewrightAutomationOrchestrator.md</code></dd>
+  <dt>Mode</dt><dd>A — New framework · TypeScript · What to automate: Only launch the app</dd>
+  <dt>Platform</dt><dd>Android (Windows host; iOS not targeted)</dd>
+  <dt>Environment</dt><dd>Stage</dd>
+  <dt>App start</dt><dd>New Install the App (<code>APP_RESET=reinstall</code>)</dd>
+  <dt>Devices</dt><dd>Local: Pixel_9_Pro_XL (emulator-5556 → emulator-5554 after reboot) · BrowserStack: Samsung Galaxy S24, Android 14.0</dd>
+  <dt>Run target</dt><dd>BrowserStack — Android</dd>
+  <dt>Code review</dt><dd>Review project · model Haiku · findings fixed (Step 12: Yes) · re-reviewed · re-run on BrowserStack</dd>
+  <dt>Run dates</dt><dd>Started 2026-12-15 · completed 2026-12-22</dd>
+</dl>
+
+<!-- 2. Summary band -->
+<h2>Summary</h2>
+<div class="band">
+  <div class="tile"><div class="v">1</div><div class="l">Test cases in file (recounted)</div></div>
+  <div class="tile"><div class="v">1 / 1</div><div class="l">Automatable / automated</div></div>
+  <div class="tile"><div class="v">1</div><div class="l">Scenario (<code>@TC_APP_LAUNCH_001</code>)</div></div>
+  <div class="tile"><div class="v ok">2 / 2 passed</div><div class="l">BrowserStack Android runs (before and after fixes) · 0 failed</div></div>
+  <div class="tile"><div class="v">2 / 4</div><div class="l">Screens in library / unique probes = 1 (+1 expected 0)</div></div>
+  <div class="tile"><div class="v">86.4 → 91.8</div><div class="l">Review score · Band B → A · Approved with Comments</div></div>
+  <div class="tile"><div class="v">0 · 3 · 1</div><div class="l">Critical · Major · Minor still open (was 0 · 5 · 3)</div></div>
+  <div class="tile"><div class="v">1</div><div class="l">Device connection lost (recovered)</div></div>
+</div>
+
+<!-- 3. Stage blocks + 4. Narrative -->
+<h2>Stages</h2>
+
+<div class="stage">
+  <h3>Stage 1 — Run target, app identity and device checks (Steps 1a–3c)</h3>
+  <p class="who">Conductor (main conversation, Opus) — 2026-12-15</p>
+  <div class="lanes">
+    <div class="lane"><b>Loaded</b><ul><li><code>CLAUDE.md</code></li><li><code>.claude/skills/qa-framework/SKILL.md</code></li><li><code>MasterQAOrchestrator/AutomationOrchestrator.md</code></li><li><code>MasterQAOrchestrator/MobilewrightAutomationOrchestrator.md</code></li><li><code>MasterQAOrchestrator/FunctionalTestCaseOrchestrator.md</code> → "Excel Test-Case Layout" only</li></ul></div>
+    <div class="lane"><b>Consumed</b><ul><li><code>C:\Users\Prasanjit Kar\Downloads\smartfunapp\SmartFunRaptorAppV1.apk</code> (<code>aapt2 dump badging</code>, <code>tar -tf</code>)</li><li><code>adb devices</code>, <code>emulator -list-avds</code>, <code>npx mobilewright devices</code></li><li>Existing <code>07-outputs/*-Run1…7</code> folder names (to number Run8)</li></ul></div>
+    <div class="lane"><b>Executed</b><ul><li>Host detection: <code>win32</code> (PowerShell)</li><li>Dialog 1: Android · TypeScript · Only launch the app</li><li>Environment typed: <code>Stage</code> (recognised)</li><li>Dialog 2: Pixel_9_Pro_XL (running) · Mode A</li><li>Item 3: New Install + APK path + package</li><li>Package cross-check: match · context FLUTTER · app already installed (it will be replaced)</li></ul></div>
+    <div class="lane"><b>Written</b><ul><li><code>07-outputs/TestCases-Run8/semnox-TestCases.xlsx</code> (1 row: <code>TC_APP_LAUNCH_001</code>; sheets Test Cases, Requirement Coverage, Source)</li></ul></div>
+  </div>
+  <p>The run settings list (10 rows) was shown, and the user replied "keep all". Step 1c was not asked because there is one TC.</p>
+</div>
+
+<div class="stage">
+  <h3>Framework change (user request, mid-run) — Step 7b run question and BrowserStack devices</h3>
+  <p class="who">Conductor — 2026-12-22, before scaffolding</p>
+  <div class="lanes">
+    <div class="lane"><b>Loaded</b><ul><li><code>MasterQAOrchestrator/MobilewrightOrchestratorOnDemand.md</code> → "BrowserStack Execution"</li><li><code>02-templates/MobilewrightSkeleton.md</code> (.env block, <code>browserstack.ts</code>, <code>bs-check.mjs</code>, README)</li></ul></div>
+    <div class="lane"><b>Consumed</b><ul><li>User instruction: Local → Android / iOS; BrowserStack → Android / iOS + device list; no hard-coded devices</li></ul></div>
+    <div class="lane"><b>Executed</b><ul><li>Edits (no subagent)</li></ul></div>
+    <div class="lane"><b>Written</b><ul><li><code>MasterQAOrchestrator/MobilewrightAutomationOrchestrator.md</code></li><li><code>MasterQAOrchestrator/MobilewrightOrchestratorOnDemand.md</code></li><li><code>MasterQAOrchestrator/AutomationOrchestrator.md</code></li><li><code>02-templates/MobilewrightSkeleton.md</code></li><li><code>02-templates/MobilewrightFramework.md</code></li><li><code>03-standards/mobilewright-typescript-standards.md</code></li><li><code>05-agents/automation-framework-mobilewright-typescript-agent.md</code></li><li><code>09-evaluators/eval_prompts/mobilewright-review-prompt.md</code></li><li><code>.claude/agents/mobilewright-automate.md</code>, <code>mobilewright-scaffold.md</code></li><li><code>.claude/skills/qa-framework/SKILL.md</code></li></ul></div>
+  </div>
+</div>
+
+<div class="stage">
+  <h3>Stage 2 — Scaffold (Step 6)</h3>
+  <p class="who">Executed in <code>.claude/agents/mobilewright-scaffold.md</code> (Opus), following <code>05-agents/automation-framework-mobilewright-typescript-agent.md</code>. Interrupted by DEVICE LOST, then resumed in the same subagent.</p>
+  <div class="lanes">
+    <div class="lane"><b>Loaded</b><ul><li><code>02-templates/MobilewrightSkeleton.md</code> (write-out command)</li><li><code>03-standards/mobilewright-typescript-standards.md</code></li><li><code>03-standards/automation-standards.md</code></li><li><code>03-standards/naming-conventions-standards.md</code></li></ul></div>
+    <div class="lane"><b>Consumed</b><ul><li>Run settings from Stage 1</li><li><code>npm view</code> for every dependency and its peers</li></ul></div>
+    <div class="lane"><b>Executed</b><ul><li><code>.claude/agents/mobilewright-scaffold.md</code> (Opus)</li><li><code>05-agents/automation-framework-mobilewright-typescript-agent.md</code></li><li>Smoke-check: install ✅ · devices ✅ (after reboot) · verify ✅ · reporting ✅</li></ul></div>
+    <div class="lane"><b>Written</b><ul><li><code>07-outputs/Automation-Mobilewright-Run8/</code>: 50 skeleton files</li><li><code>.env</code> (git-ignored; BrowserStack: project only)</li><li><code>resources/.env.Stage.example</code>, <code>Jenkinsfile</code> ENV = Stage</li><li><code>02-templates/MobilewrightSkeleton.md</code> package.json block (versions bumped after verify passed)</li></ul></div>
+  </div>
+  <div class="note"><b>Device connection lost.</b> During the smoke-check, emulator-5556 disappeared: <code>adb devices</code> was empty and no emulator process was running. The conductor confirmed it and asked the reboot question. The user rebooted it manually, and it came back as <b>emulator-5554</b> (same AVD Pixel_9_Pro_XL). <code>.env</code> <code>ANDROID_DEVICE</code> was updated and the subagent resumed at the smoke-check.</div>
+  <p>Versions: mobilewright / @mobilewright/test 1.1.0 → <b>1.3.0</b>; playwright-bdd ^9.2.1 → <b>^10.0.0</b> (major version; verify passed); @playwright/test 1.66.1; typescript held at ~6.0.3 by the typescript-eslint range. <code>npm install --prefer-offline</code> failed with ETARGET (stale cache) and passed on retry without it.</p>
+</div>
+
+<div class="stage">
+  <h3>Stage 3 — Capture, generate and verify (Step 7)</h3>
+  <p class="who">Executed in <code>.claude/agents/mobilewright-automate.md</code> (Opus) — returned CODE WRITTEN</p>
+  <div class="lanes">
+    <div class="lane"><b>Loaded</b><ul><li><code>03-standards/mobilewright-typescript-standards.md</code></li><li><code>03-standards/automation-standards.md</code></li><li><code>03-standards/naming-conventions-standards.md</code></li></ul></div>
+    <div class="lane"><b>Consumed</b><ul><li><code>07-outputs/TestCases-Run8/semnox-TestCases.xlsx</code> (<code>TC_APP_LAUNCH_001</code>)</li><li>Live app on emulator-5554 (<code>scripts/capture-flow.mjs</code>, 2 passes, 1 launch)</li><li>UI library <code>docs/ui-snapshots/mobile/android/</code> (empty)</li></ul></div>
+    <div class="lane"><b>Executed</b><ul><li><code>.claude/agents/mobilewright-automate.md</code> (Opus)</li><li><code>05-agents/mobilewright-typescript-agent.md</code></li><li><code>04-prompts/mobilewright-script-prompt.md</code></li><li><code>npm run verify</code> ✅</li></ul></div>
+    <div class="lane"><b>Written</b><ul><li><code>docs/dom-snapshots/app-launch.flow.mjs</code>, <code>app-launch.android.01-start.yml</code>, <code>.01-start.explore.yml</code>, <code>.probes.json</code></li><li><code>docs/ui-snapshots/mobile/android/start.md</code>, <code>INDEX.md</code></li><li><code>src/pages/start.page.ts</code></li><li><code>src/steps/start.steps.ts</code></li><li><code>features/regression/app-launch.feature</code></li><li><code>src/utils/ScenarioContext.ts</code> (getter <code>startPage</code>)</li></ul></div>
+  </div>
+  <p>Probes: <code>loginButton</code> = 1 and <code>signUpButton</code> = 1 (recounted from <code>probes.json</code>). The capture accepted the OS notification prompt. "Open in the foreground" is proven by the logged-out start screen (LOGIN and SIGN UP) being visible. Reused step: "Given the app is launched". New step: "Then the app is open in the foreground". No CSV rows were needed.</p>
+</div>
+
+<div class="stage">
+  <h3>Step 7b — run and review answers</h3>
+  <p class="who">Conductor</p>
+  <div class="lanes">
+    <div class="lane"><b>Loaded</b><ul><li><code>MasterQAOrchestrator/MobilewrightOrchestratorOnDemand.md</code> → "BrowserStack Execution"</li></ul></div>
+    <div class="lane"><b>Consumed</b><ul><li>CODE WRITTEN (checked on disk: 7 files, probes, library row, tags)</li></ul></div>
+    <div class="lane"><b>Executed</b><ul><li>Run where: <b>BrowserStack</b> → platform <b>Android</b> → device <b>Samsung Galaxy S24, Android 14</b></li><li>Review: <b>Review project</b> · model <b>Haiku</b></li><li>BrowserStack setup: username, access key and Android app ID typed by the user</li><li><code>npm run bs:check -- android</code> ✅ (credentials, app v2.210.1, device, 0 of 5 sessions)</li></ul></div>
+    <div class="lane"><b>Written</b><ul><li><code>.env</code>: <code>BROWSERSTACK_ANDROID_DEVICE</code> / <code>_OS_VERSION</code>, credentials and app ID (Edit tool only; values not shown here)</li></ul></div>
+  </div>
+</div>
+
+<div class="stage">
+  <h3>Stage 4 — Run on BrowserStack (Step 8)</h3>
+  <p class="who"><code>.claude/agents/mobilewright-automate.md</code> (Opus), resumed with "run browserstack". Run on BrowserStack: Samsung Galaxy S24, Android 14.0</p>
+  <div class="lanes">
+    <div class="lane"><b>Loaded</b><ul><li>(same subagent context as Stage 3)</li></ul></div>
+    <div class="lane"><b>Consumed</b><ul><li><code>features/regression/app-launch.feature</code></li><li>BrowserStack build <code>bs://…</code> (SmartFunRaptorAppV1.apk v2.210.1)</li></ul></div>
+    <div class="lane"><b>Executed</b><ul><li><code>npx cross-env PLATFORM=android npm run test:bs:tag -- '@TC_APP_LAUNCH_001'</code></li><li>Build <code>semnox-Stage-android-202612221153</code></li><li>Session: <a href="https://app-automate.browserstack.com/builds/35272fffc745a46897eea1241aca8eea8c17cea5/sessions/7d6fd4517a86565c6c320f76ab1ad54ec9581d85">dashboard link</a></li></ul></div>
+    <div class="lane"><b>Written</b><ul><li><code>test-results/allure-results/</code> (1 result, passed — recounted)</li><li><code>test-results/allure-report/index.html</code></li><li><code>mobilewright-report/</code></li></ul></div>
+  </div>
+  <p><span class="ok">1 passed</span> / 0 failed / 0 skipped. The scenario took 9.9 s and the whole run 38.0 s. No fix cycles and no self-heal warnings. The local emulator run was not done because the user picked BrowserStack.</p>
+</div>
+
+<div class="stage">
+  <h3>Stage 5 — Code review (Step 9)</h3>
+  <p class="who">Executed in <code>.claude/agents/mobilewright-review.md</code> (<b>Haiku</b>, newly spawned). Scope: project</p>
+  <div class="lanes">
+    <div class="lane"><b>Loaded</b><ul><li><code>09-evaluators/eval_prompts/mobilewright-review-prompt.md</code></li><li><code>03-standards/mobilewright-typescript-standards.md</code></li></ul></div>
+    <div class="lane"><b>Consumed</b><ul><li><code>07-outputs/Automation-Mobilewright-Run8/</code> (all framework files)</li><li><code>07-outputs/TestCases-Run8/semnox-TestCases.xlsx</code></li></ul></div>
+    <div class="lane"><b>Executed</b><ul><li><code>.claude/agents/mobilewright-review.md</code> (haiku)</li><li><code>09-evaluators/eval_agents/mobilewright-review-agent.md</code></li><li><code>09-evaluators/eval_prompts/mobilewright-review-prompt.md</code></li><li>tsc 0 errors · eslint 0 errors / 0 warnings (27 files) · prettier 0 unformatted</li></ul></div>
+    <div class="lane"><b>Written</b><ul><li><code>09-evaluators/eval_outputs/MobilewrightReview-Run8-2026-12-22.md</code></li><li><code>09-evaluators/eval_outputs/MobilewrightReview-Run8-2026-12-22.xlsx</code></li></ul></div>
+  </div>
+  <div class="note">An unrelated older <code>MobilewrightReview-Run8.md</code> (2026-10-29, for an earlier Run8 folder) already existed. It was left untouched, and this review uses a dated name.</div>
+</div>
+
+<div class="stage">
+  <h3>Stage 6 — Output summary (Step 10) · Step 11 not asked</h3>
+  <p class="who">Conductor</p>
+  <div class="lanes">
+    <div class="lane"><b>Loaded</b><ul><li><code>MasterQAOrchestrator/MobilewrightAutomationOrchestrator.md</code> Steps 10–11</li></ul></div>
+    <div class="lane"><b>Consumed</b><ul><li>Every subagent handoff, recounted from disk</li></ul></div>
+    <div class="lane"><b>Executed</b><ul><li>Step 11 skipped: Android chosen on a Windows host, so iOS is not targeted</li><li>Backup clean-up: none created</li></ul></div>
+    <div class="lane"><b>Written</b><ul><li><code>07-outputs/Automation-Mobilewright-Run8/AutomationSummary.md</code></li><li><code>07-outputs/Automation-Mobilewright-Run8/ExecutionTrace-Run8.html</code></li></ul></div>
+  </div>
+</div>
+
+<div class="stage">
+  <h3>Step 12 — review findings question</h3>
+  <p class="who">Conductor — asked after this trace file was first written</p>
+  <div class="lanes">
+    <div class="lane"><b>Loaded</b><ul><li><code>MasterQAOrchestrator/MobilewrightAutomationOrchestrator.md</code> Step 12</li></ul></div>
+    <div class="lane"><b>Consumed</b><ul><li><code>09-evaluators/eval_outputs/MobilewrightReview-Run8-2026-12-22.md</code></li><li><code>07-outputs/Automation-Mobilewright-Run8/ExecutionTrace-Run8.html</code></li></ul></div>
+    <div class="lane"><b>Executed</b><ul><li>Fix these findings? → <b>Yes, fix them</b> (F-01, F-04, F-05, F-06, F-07). F-02, F-03 and F-08 were left out because they contradict framework rules</li></ul></div>
+    <div class="lane"><b>Written</b><ul><li>—</li></ul></div>
+  </div>
+</div>
+
+<div class="stage">
+  <h3>Stage 7 — Apply approved findings (job B)</h3>
+  <p class="who">Executed in <code>.claude/agents/mobilewright-fix.md</code> (Opus). Local device emulator-5554 used for the F-01 capture</p>
+  <div class="lanes">
+    <div class="lane"><b>Loaded</b><ul><li><code>03-standards/mobilewright-typescript-standards.md</code></li><li><code>05-agents/mobilewright-typescript-agent.md</code></li></ul></div>
+    <div class="lane"><b>Consumed</b><ul><li><code>09-evaluators/eval_outputs/MobilewrightReview-Run8-2026-12-22.md</code> (findings F-01, F-04, F-05, F-06, F-07)</li><li>Live app: permission prompt raised by a reinstall (<code>GrantPermissionsActivity</code>, "Allow semnox to send you notifications?")</li></ul></div>
+    <div class="lane"><b>Executed</b><ul><li><code>.claude/agents/mobilewright-fix.md</code> (Opus), job B</li><li><code>npm run snapshot -- android --probes=…os-permission-prompt.flow.mjs</code>; <code>npm run capture -- … --from=start</code></li><li><code>npm run verify</code> ✅</li></ul></div>
+    <div class="lane"><b>Written</b><ul><li><code>src/pages/app-launch.page.ts</code>, <code>src/utils/nativeTextInput.ts</code></li><li><code>features/regression/app-launch.feature</code></li><li><code>.github/workflows/mobilewright.yml</code></li><li><code>docs/dom-snapshots/os-permission-prompt.flow.mjs</code>, <code>.android.probes.json</code>, <code>.android.01-permission-prompt.yml</code>, <code>.android.02-start.yml</code></li><li><code>docs/ui-snapshots/mobile/android/os-permission-prompt.md</code>, <code>INDEX.md</code></li></ul></div>
+  </div>
+  <p><b>F-01</b> fixed: probes systemAllowButton = 1, systemAllowText = 1 and foreground-only = 0 (recounted from <code>probes.json</code>). <b>F-04</b> partly fixed: <code>expect.poll</code> replaces the sleeps, and <code>iosViewTreeGuard.ts:20</code> stays because it is iOS robustness code. <b>F-05</b> fixed: the Android CI job now boots an emulator (a static change, not yet run on GitHub). <b>F-06</b> and <b>F-07</b> fixed. Nothing outside the Run8 folder changed, and no <code>.bak</code> files were created.</p>
+  <div class="note">F-01 limit: the <code>01-permission-prompt</code> probe entry was written from the snapshot output, because the snapshot script writes no <code>probes.json</code>. The tap through the Allow locator itself was not exercised, because the capture's dialog handler answered the prompt.</div>
+</div>
+
+<div class="stage">
+  <h3>Stage 8 — Re-review after fixes</h3>
+  <p class="who">Same <code>.claude/agents/mobilewright-review.md</code> (<b>Haiku</b>), resumed with the approved IDs and the FIX RESULT</p>
+  <div class="lanes">
+    <div class="lane"><b>Loaded</b><ul><li><code>09-evaluators/eval_prompts/mobilewright-review-prompt.md</code></li></ul></div>
+    <div class="lane"><b>Consumed</b><ul><li>Run8 framework files changed in Stage 7</li><li>FIX RESULT</li></ul></div>
+    <div class="lane"><b>Executed</b><ul><li><code>.claude/agents/mobilewright-review.md</code> (haiku)</li><li><code>09-evaluators/eval_agents/mobilewright-review-agent.md</code></li><li>tsc 0 · eslint 0 / 0 (27 files) · prettier 0</li></ul></div>
+    <div class="lane"><b>Written</b><ul><li><code>09-evaluators/eval_outputs/MobilewrightReview-Run8-2026-12-22.md</code> ("After fixes" section)</li><li><code>09-evaluators/eval_outputs/MobilewrightReview-Run8-2026-12-22.xlsx</code> (After fixes sheets)</li></ul></div>
+  </div>
+  <p>86.4 → <b>91.8</b> (Band B → A, recomputed). The status stays Approved with Comments because three Majors are still open: F-02, F-03 and the F-04 residual.</p>
+</div>
+
+<div class="stage">
+  <h3>Stage 9 — Re-run after fixes</h3>
+  <p class="who">Executed in <code>.claude/agents/mobilewright-execute.md</code> (Opus). Run on BrowserStack: Samsung Galaxy S24, Android 14.0</p>
+  <div class="lanes">
+    <div class="lane"><b>Loaded</b><ul><li>—</li></ul></div>
+    <div class="lane"><b>Consumed</b><ul><li><code>features/regression/app-launch.feature</code> (tag <code>@TC_APP_LAUNCH_001</code>)</li></ul></div>
+    <div class="lane"><b>Executed</b><ul><li><code>npm run bs:check -- android</code> ✅ (conductor)</li><li><code>npx cross-env PLATFORM=android npm run test:bs:tag -- '@TC_APP_LAUNCH_001'</code></li><li>Build <code>semnox-Stage-android-202612221210</code></li><li>Session: <a href="https://app-automate.browserstack.com/builds/1cffdd178ba336306a596d8f93927dacbfdbeeb8/sessions/6c26ee1af2369ac72f66329124ad705a4af885aa">dashboard link</a></li></ul></div>
+    <div class="lane"><b>Written</b><ul><li><code>test-results/allure-results/</code> (1 result, passed — recounted; environment = Stage)</li><li><code>test-results/allure-report/index.html</code></li></ul></div>
+  </div>
+  <p><span class="ok">1 passed</span> / 0 failed. The test took 10.1 s and the run 34.9 s. The review fixes are confirmed green on BrowserStack.</p>
+</div>
+
+<!-- 5. Evaluation dimension table -->
+<h2>Code review — per-dimension scores (before / after fixes)</h2>
+<table>
+  <thead><tr><th>#</th><th>Dimension</th><th class="num">Before</th><th class="num">After</th><th class="num">Weight</th><th class="num">Weighted before</th><th class="num">Weighted after</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Test Case Coverage</td><td class="num">100</td><td class="num">100</td><td class="num">10</td><td class="num">10.00</td><td class="num">10.00</td></tr>
+    <tr><td>2</td><td>Page Object Model Compliance</td><td class="num">80</td><td class="num">85</td><td class="num">9</td><td class="num">7.20</td><td class="num">7.65</td></tr>
+    <tr><td>3</td><td>Locator Quality &amp; Live Verification Evidence</td><td class="num">70</td><td class="num">85</td><td class="num">11</td><td class="num">7.70</td><td class="num">9.35</td></tr>
+    <tr><td>4</td><td>Flutter / Platform Handling</td><td class="num">70</td><td class="num">70</td><td class="num">7</td><td class="num">4.90</td><td class="num">4.90</td></tr>
+    <tr><td>5</td><td>Synchronization</td><td class="num">70</td><td class="num">85</td><td class="num">9</td><td class="num">6.30</td><td class="num">7.65</td></tr>
+    <tr><td>6</td><td>Assertion Quality</td><td class="num">90</td><td class="num">90</td><td class="num">7</td><td class="num">6.30</td><td class="num">6.30</td></tr>
+    <tr><td>7</td><td>Test Independence &amp; State Reset</td><td class="num">85</td><td class="num">85</td><td class="num">7</td><td class="num">5.95</td><td class="num">5.95</td></tr>
+    <tr><td>8</td><td>Tagging &amp; Platform Routing</td><td class="num">100</td><td class="num">100</td><td class="num">6</td><td class="num">6.00</td><td class="num">6.00</td></tr>
+    <tr><td>9</td><td>Test Data &amp; Secrets Hygiene</td><td class="num">100</td><td class="num">100</td><td class="num">7</td><td class="num">7.00</td><td class="num">7.00</td></tr>
+    <tr><td>10</td><td>Naming Conventions</td><td class="num">100</td><td class="num">100</td><td class="num">3</td><td class="num">3.00</td><td class="num">3.00</td></tr>
+    <tr><td>11</td><td>Error Handling &amp; Reporting</td><td class="num">100</td><td class="num">100</td><td class="num">5</td><td class="num">5.00</td><td class="num">5.00</td></tr>
+    <tr><td>12</td><td>CI/CD &amp; Dependency Readiness</td><td class="num">70</td><td class="num">100</td><td class="num">5</td><td class="num">3.50</td><td class="num">5.00</td></tr>
+    <tr><td>13</td><td>Lint, Format &amp; Type Checks</td><td class="num">100</td><td class="num">100</td><td class="num">5</td><td class="num">5.00</td><td class="num">5.00</td></tr>
+    <tr><td>14</td><td>Business Scenario Standards &amp; Traceability</td><td class="num">95</td><td class="num">100</td><td class="num">9</td><td class="num">8.55</td><td class="num">9.00</td></tr>
+    <tr><th></th><th>Total (weights 100 · recomputed)</th><th></th><th></th><th class="num">100</th><th class="num">86.40</th><th class="num">91.80</th></tr>
+  </tbody>
+</table>
+
+<h3 style="margin-top:20px">Findings — fix decision: Yes (user, 2026-12-22)</h3>
+<table>
+  <thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Conductor check</th><th>After fixes</th></tr></thead>
+  <tbody>
+    <tr><td>F-01</td><td class="warn">Major</td><td><code>app-launch.page.ts:79-81</code>: the Android OS permission-prompt locators have no probe and no library row</td><td>Valid. This code comes from the template.</td><td class="ok">Fixed (live probes; tap not exercised)</td></tr>
+    <tr><td>F-02</td><td class="warn">Major</td><td><code>app-launch.page.ts</code>: <code>isIOS()</code> branches with no iOS probe</td><td class="bad">Contradicts a rule: the standards forbid removing the skeleton's iOS robustness code</td><td class="warn">Open — not applied</td></tr>
+    <tr><td>F-03</td><td class="warn">Major</td><td><code>app-launch.page.ts</code>: BrowserStack-specific code inside a Page Object</td><td class="bad">Contradicts a rule: the template requires <code>AppLaunchPage</code> to skip install and data-clear on BrowserStack</td><td class="warn">Open — not applied</td></tr>
+    <tr><td>F-04</td><td class="warn">Major</td><td>Literal <code>setTimeout</code> poll sleeps (<code>app-launch.page.ts</code>, <code>iosViewTreeGuard.ts</code>, <code>nativeTextInput.ts</code>)</td><td>Valid. This code comes from the template.</td><td class="warn">Partly fixed — <code>iosViewTreeGuard.ts:20</code> kept</td></tr>
+    <tr><td>F-05</td><td class="warn">Major</td><td><code>.github/workflows/mobilewright.yml</code>: the Android CI job has no device-readiness step</td><td>Valid. This code comes from the template.</td><td class="ok">Fixed (static; not run on GitHub)</td></tr>
+    <tr><td>F-06</td><td>Minor</td><td><code>app-launch.page.ts</code>: per-candidate polling instead of <code>anyOf()</code>; <code>startScreen</code> unused</td><td>Valid. This code comes from the template.</td><td class="ok">Fixed</td></tr>
+    <tr><td>F-07</td><td>Minor</td><td><code>app-launch.feature:3</code>: the description "opens ready for use" overstates the expected result</td><td>Valid (Run8 code)</td><td class="ok">Fixed</td></tr>
+    <tr><td>F-08</td><td>Minor</td><td><code>app-launch.steps.ts</code>: no kept-login reset for an app with a login</td><td class="bad">Contradicts a rule: the reset is built with the first login scenario</td><td class="warn">Open — not applied</td></tr>
+  </tbody>
+</table>
+<p class="sub" style="margin-top:8px">Observations (8, no deduction): O-07 the CI workflow change has not run on GitHub · O-08 the tap through the F-01 locator was not exercised · O-01 the workbook has no requirement ID (launch only) · O-02 the foreground check is a documented proxy · O-03 unused step and getter · O-04 the workflow must be moved to the repository root <code>.github/workflows/</code> · O-05 <code>AutomationSummary.md</code> was missing at review time (written afterwards) · O-06 the scenario has a Given and no When (acceptable).</p>
+
+<!-- 6. Open items -->
+<h2>Open items before sign-off</h2>
+<ul>
+  <li>Review findings after fixes: 3 Major (F-02 and F-03 not applied because they contradict rules; the F-04 residual in the iOS robustness code) and 1 Minor (F-08, not applied: built with the first login TC). Fix decision: Yes (2026-12-22).</li>
+  <li>The F-01, F-04, F-05 and F-06 fixes were made in Run8 only. <code>02-templates/MobilewrightSkeleton.md</code> still has the original code, so new frameworks will get the same findings until the template is updated.</li>
+  <li>The new CI emulator job (F-05) has not been run on GitHub.</li>
+  <li>The GitHub workflow is in the framework folder. Move it to the repository root <code>.github/workflows/</code> and add the CI secrets.</li>
+  <li>The local emulator run of <code>TC_APP_LAUNCH_001</code> was not done (BrowserStack only). The local install-and-launch path was exercised by the capture.</li>
+  <li>The BrowserStack access key was typed in chat, so it is in the conversation history. Rotate it if needed (<code>.env</code> is git-ignored).</li>
+  <li>Two text notes still mention mobilewright 1.1.0: the skeleton's "Maintaining This File" note and the scaffold agent's BrowserStack note.</li>
+  <li>iOS: not targeted (Android chosen on Windows).</li>
+</ul>
+
+<!-- 7. All artifacts -->
+<h2>All artifacts written</h2>
+<table>
+  <thead><tr><th>Stage</th><th>Path</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>07-outputs/TestCases-Run8/semnox-TestCases.xlsx</code></td></tr>
+    <tr><td>Change</td><td><code>MasterQAOrchestrator/MobilewrightAutomationOrchestrator.md</code>, <code>MasterQAOrchestrator/MobilewrightOrchestratorOnDemand.md</code>, <code>MasterQAOrchestrator/AutomationOrchestrator.md</code>, <code>02-templates/MobilewrightFramework.md</code>, <code>03-standards/mobilewright-typescript-standards.md</code>, <code>05-agents/automation-framework-mobilewright-typescript-agent.md</code>, <code>09-evaluators/eval_prompts/mobilewright-review-prompt.md</code>, <code>.claude/agents/mobilewright-automate.md</code>, <code>.claude/agents/mobilewright-scaffold.md</code>, <code>.claude/skills/qa-framework/SKILL.md</code></td></tr>
+    <tr><td>Change + 2</td><td><code>02-templates/MobilewrightSkeleton.md</code> (BrowserStack devices, then version bumps)</td></tr>
+    <tr><td>2</td><td><code>07-outputs/Automation-Mobilewright-Run8/</code> (50 skeleton files, <code>.env</code>, <code>resources/.env.Stage.example</code>, <code>Jenkinsfile</code>)</td></tr>
+    <tr><td>3</td><td><code>07-outputs/Automation-Mobilewright-Run8/docs/dom-snapshots/app-launch.flow.mjs</code>, <code>app-launch.android.01-start.yml</code>, <code>app-launch.android.01-start.explore.yml</code>, <code>app-launch.android.probes.json</code></td></tr>
+    <tr><td>3</td><td><code>07-outputs/Automation-Mobilewright-Run8/docs/ui-snapshots/mobile/android/start.md</code>, <code>INDEX.md</code></td></tr>
+    <tr><td>3</td><td><code>07-outputs/Automation-Mobilewright-Run8/src/pages/start.page.ts</code>, <code>src/steps/start.steps.ts</code>, <code>src/utils/ScenarioContext.ts</code></td></tr>
+    <tr><td>3</td><td><code>07-outputs/Automation-Mobilewright-Run8/features/regression/app-launch.feature</code></td></tr>
+    <tr><td>7b</td><td><code>07-outputs/Automation-Mobilewright-Run8/.env</code> (BrowserStack values, git-ignored)</td></tr>
+    <tr><td>4</td><td><code>07-outputs/Automation-Mobilewright-Run8/test-results/allure-results/</code>, <code>test-results/allure-report/index.html</code>, <code>mobilewright-report/</code></td></tr>
+    <tr><td>5</td><td><code>09-evaluators/eval_outputs/MobilewrightReview-Run8-2026-12-22.md</code>, <code>.xlsx</code></td></tr>
+    <tr><td>6</td><td><code>07-outputs/Automation-Mobilewright-Run8/AutomationSummary.md</code>, <code>ExecutionTrace-Run8.html</code> (both updated after Step 12)</td></tr>
+    <tr><td>7</td><td><code>07-outputs/Automation-Mobilewright-Run8/src/pages/app-launch.page.ts</code>, <code>src/utils/nativeTextInput.ts</code>, <code>features/regression/app-launch.feature</code>, <code>.github/workflows/mobilewright.yml</code></td></tr>
+    <tr><td>7</td><td><code>07-outputs/Automation-Mobilewright-Run8/docs/dom-snapshots/os-permission-prompt.flow.mjs</code>, <code>os-permission-prompt.android.probes.json</code>, <code>os-permission-prompt.android.01-permission-prompt.yml</code>, <code>os-permission-prompt.android.02-start.yml</code></td></tr>
+    <tr><td>7</td><td><code>07-outputs/Automation-Mobilewright-Run8/docs/ui-snapshots/mobile/android/os-permission-prompt.md</code>, <code>INDEX.md</code></td></tr>
+    <tr><td>8</td><td><code>09-evaluators/eval_outputs/MobilewrightReview-Run8-2026-12-22.md</code>, <code>.xlsx</code> ("After fixes")</td></tr>
+    <tr><td>9</td><td><code>07-outputs/Automation-Mobilewright-Run8/test-results/allure-results/</code>, <code>test-results/allure-report/index.html</code> (re-run)</td></tr>
+  </tbody>
+</table>
+
+</main>
+</body>
+</html>

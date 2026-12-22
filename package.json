@@ -1,0 +1,73 @@
+{
+  "name": "semnox-semnox-mobilewright-automation",
+  "version": "1.0.0",
+  "description": "semnox mobile automation — Mobilewright + playwright-bdd (TypeScript)",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "bddgen": "bddgen --config config/mobilewright.config.ts",
+    "test": "npm run bddgen && mobilewright test --config config/mobilewright.config.ts",
+    "test:android": "cross-env PLATFORM=android npm run bddgen && cross-env PLATFORM=android mobilewright test --config config/mobilewright.config.ts --project=android",
+    "test:ios": "cross-env PLATFORM=ios npm run bddgen && cross-env PLATFORM=ios mobilewright test --config config/mobilewright.config.ts --project=ios",
+    "test:android:smoke": "cross-env PLATFORM=android npm run bddgen && cross-env PLATFORM=android mobilewright test --config config/mobilewright.config.ts --project=android --grep @smoke",
+    "test:android:regression": "cross-env PLATFORM=android npm run bddgen && cross-env PLATFORM=android mobilewright test --config config/mobilewright.config.ts --project=android --grep @regression",
+    "test:ios:smoke": "cross-env PLATFORM=ios npm run bddgen && cross-env PLATFORM=ios mobilewright test --config config/mobilewright.config.ts --project=ios --grep @smoke",
+    "test:ios:regression": "cross-env PLATFORM=ios npm run bddgen && cross-env PLATFORM=ios mobilewright test --config config/mobilewright.config.ts --project=ios --grep @regression",
+    "test:tag": "npm run bddgen && mobilewright test --config config/mobilewright.config.ts --grep",
+    "test:bs:android": "cross-env RUN_ON=browserstack PLATFORM=android npm run bddgen && cross-env RUN_ON=browserstack PLATFORM=android mobilewright test --config config/mobilewright.config.ts --project=android",
+    "test:bs:ios": "cross-env RUN_ON=browserstack PLATFORM=ios npm run bddgen && cross-env RUN_ON=browserstack PLATFORM=ios mobilewright test --config config/mobilewright.config.ts --project=ios",
+    "test:bs:tag": "cross-env RUN_ON=browserstack npm run bddgen && cross-env RUN_ON=browserstack mobilewright test --config config/mobilewright.config.ts --grep",
+    "test:bs:both": "node scripts/bs-both.mjs",
+    "verify": "tsc --noEmit && eslint \"src/**/*.ts\" && prettier --check \"src/**/*.ts\" \"config/**/*.ts\" && bddgen --config config/mobilewright.config.ts",
+    "report": "mobilewright show-report mobilewright-report",
+    "allure:generate": "allure generate test-results/allure-results --clean -o test-results/allure-report",
+    "allure:open": "allure open test-results/allure-report",
+    "allure:serve": "allure serve test-results/allure-results",
+    "doctor": "mobilewright doctor",
+    "devices": "mobilewright devices",
+    "inspect": "mobilewright inspect",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"src/**/*.ts\"",
+    "lint:fix": "eslint \"src/**/*.ts\" --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"config/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"config/**/*.ts\"",
+    "clean": "node -e \"for (const d of ['test-results','.features-gen','mobilewright-report','browserstack-results']) require('fs').rmSync(d,{recursive:true,force:true})\"",
+    "capture": "node scripts/capture-flow.mjs",
+    "snapshot": "node scripts/screen-snapshot.mjs",
+    "save-screens": "node scripts/save-screens.mjs",
+    "device-type": "node scripts/device-type.mjs",
+    "bs:check": "node scripts/bs-check.mjs"
+  },
+  "dependencies": {
+    "mobilewright": "1.3.0",
+    "@mobilewright/test": "1.3.0",
+    "@browserstack/mobilewright": "0.2.0"
+  },
+  "overrides": {
+    "@browserstack/mobilewright": {
+      "mobilewright": "$mobilewright",
+      "@mobilewright/core": "1.3.0",
+      "@mobilewright/protocol": "1.3.0"
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "playwright-bdd": "^10.0.0",
+    "allure-playwright": "^3.16.0",
+    "allure-commandline": "^2.46.2",
+    "dotenv": "^18.0.10",
+    "winston": "^3.19.0",
+    "typescript": "~6.0.3",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "@eslint/js": "^10.0.1",
+    "typescript-eslint": "^8.77.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "cross-env": "10.1.0",
+    "browserstack-local": "1.5.17"
+  }
+}

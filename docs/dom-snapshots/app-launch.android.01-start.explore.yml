@@ -1,0 +1,7 @@
+- android.widget.FrameLayout [id=android:id/content]
+  - android.view.View "QUICK WAY TO RECHARGE"
+  - android.view.View "QUICK CARD RECHARGES DETAIL"
+  - android.view.View "Have an account?"
+  - android.view.View "New to SmartFun?"
+  - android.widget.Button "LOGIN"
+  - android.widget.Button "SIGN UP"

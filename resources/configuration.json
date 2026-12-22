@@ -1,0 +1,5 @@
+{
+  "defaultTimeOut": 30000,
+  "platform": "android",
+  "screenshot.path": "test-results/screenshots/"
+}

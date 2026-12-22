@@ -1,0 +1,11 @@
+{
+  "01-permission-prompt": {
+    "systemAllowButton": 1,
+    "systemAllowText": 1,
+    "count:systemAllowForegroundOnlyButton": 0
+  },
+  "02-start": {
+    "loginButton": 1,
+    "signUpButton": 1
+  }
+}
